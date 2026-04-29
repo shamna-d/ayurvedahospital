@@ -1,0 +1,246 @@
+'use client';
+
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Droplet, Flower2, Waves, Wind, Timer, UserCheck, Accessibility, Sparkle, Heart, X, CheckCircle } from 'lucide-react';
+
+const treatments = [
+  { 
+    name: "Kizhi", 
+    icon: Flower2, 
+    desc: "Bolas treatment for muscle pain & joint issues.",
+    fullDesc: "Kizhi is a traditional Ayurvedic therapy involving heated herbal poultices applied to affected areas. The boluses are filled with medicinal herbs, rice, or sand, then warmed in medicated oil and gently massaged into the body. This deep tissue treatment penetrates muscles, relieves chronic pain, reduces inflammation, and improves blood circulation.",
+    benefits: ["Relieves chronic muscle pain", "Reduces joint inflammation", "Improves blood circulation", "Detoxifies deep tissues", "Enhances mobility"],
+    image: "https://plus.unsplash.com/premium_photo-1726769198572-542339268a7f?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Thakradhara", 
+    icon: Waves, 
+    desc: "Cooling stream of medicated buttermilk on the forehead.",
+    fullDesc: "Thakradhara is a unique therapy where medicated buttermilk is poured in a continuous stream over the forehead. The buttermilk is prepared with specific herbs that have cooling and soothing properties. This treatment is excellent for stress relief, insomnia, and skin conditions while calming the nervous system.",
+    benefits: ["Reduces stress and anxiety", "Improves sleep quality", "Treats skin conditions", "Cools pitta dosha", "Enhances mental clarity"],
+    image: "https://images.unsplash.com/photo-1664549761426-6a1cb1032854?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Njavara Kizhi", 
+    icon: Sparkle, 
+    desc: "Rice-based therapy for strength and skin glow.",
+    fullDesc: "Njavara Kizhi uses special red rice (Njavara) cooked in medicated milk and herbal decoctions, tied into boluses, and applied to the body. This rejuvenating therapy strengthens muscles, nourishes skin, improves complexion, and is particularly beneficial for sports injuries, muscle wasting, and neurological disorders.",
+    benefits: ["Strengthens muscles and nerves", "Improves skin texture and glow", "Treats sports injuries", "Rejuvenates aging tissues", "Boosts stamina"],
+    image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Sirodhara", 
+    icon: Droplet, 
+    desc: "Rhythmic pouring of medicated oil for mental peace.",
+    fullDesc: "Sirodhara involves a gentle, continuous stream of warm medicated oil poured onto the forehead. This deeply relaxing treatment induces a meditative state, balances the mind, and alleviates mental and emotional disorders. It's highly effective for insomnia, anxiety, migraines, and hypertension.",
+    benefits: ["Deep mental relaxation", "Treats insomnia and migraines", "Reduces anxiety and stress", "Balances nervous system", "Improves memory and focus"],
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Pizhichil", 
+    icon: Wind, 
+    desc: "Luxurious oil bath for revitalization & neuro-disorders.",
+    fullDesc: "Pizhichil combines heat therapy and oleation where warm medicated oil is poured rhythmically over the body followed by gentle massage. This royal treatment is highly effective for neurological disorders, arthritis, sports injuries, and overall rejuvenation. It promotes deep relaxation and cellular regeneration.",
+    benefits: ["Treats neurological disorders", "Relieves arthritis and joint pain", "Promotes deep relaxation", "Improves blood circulation", "Rejuvenates entire body"],
+    image: "https://plus.unsplash.com/premium_photo-1673264303561-de2ab31df03c?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Abhayangam", 
+    icon: Heart, 
+    desc: "Traditional full-body massage with medicated oils.",
+    fullDesc: "Abhyangam is a synchronized full-body massage performed by two therapists using warm medicated oils. This treatment improves circulation, removes toxins, reduces stress, and promotes longevity. The rhythmic strokes penetrate deep tissues, releasing tension and balancing all three doshas.",
+    benefits: ["Improves blood circulation", "Removes toxins from body", "Reduces muscle tension", "Improves skin texture", "Promotes sound sleep"],
+    image: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Parental Care", 
+    icon: UserCheck, 
+    desc: "Specialized Ayurvedic care for new mothers and elders.",
+    fullDesc: "Our specialized parental care program offers customized Ayurvedic treatments for new mothers (post-natal care) and elderly individuals. It includes gentle massages, dietary guidance, herbal supplements, and lifestyle advice to restore strength, boost immunity, and maintain vitality at different life stages.",
+    benefits: ["Post-natal recovery support", "Boosts immunity in elderly", "Improves bone health", "Enhances mental well-being", "Personalized care plans"],
+    image: "https://images.unsplash.com/photo-1535571393765-ea44927160be?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Herbal Face Care", 
+    icon: Sparkle, 
+    desc: "Fruit & herb based therapy for natural radiance.",
+    fullDesc: "Herbal Face Care uses natural ingredients like fruits, herbs, and Ayurvedic formulations to cleanse, exfoliate, and nourish the skin. This chemical-free treatment addresses acne, pigmentation, aging signs, and dullness, leaving your skin naturally radiant and healthy without any side effects.",
+    benefits: ["Natural chemical-free treatment", "Reduces acne and pigmentation", "Anti-aging benefits", "Improves skin elasticity", "Enhances natural glow"],
+    image: "https://plus.unsplash.com/premium_photo-1661504777652-922f8f43d4de?auto=format&fit=crop&q=80&w=1000"
+  },
+  { 
+    name: "Shiro Vasti", 
+    icon: Timer, 
+    desc: "Holding medicated oil on head for chronic ailments.",
+    fullDesc: "Shiro Vasti involves retaining warm medicated oil on the head using a specially designed leather cap. This intensive treatment targets chronic headaches, sinusitis, facial paralysis, insomnia, and stress-related disorders. The oil is maintained at therapeutic temperature for up to 60 minutes for deep penetration.",
+    benefits: ["Treats chronic headaches", "Relieves sinusitis", "Helps with facial paralysis", "Deeply nourishes scalp", "Balances prana vata"],
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1000"
+  }
+];
+
+export default function Treatments() {
+  const [selectedTreatment, setSelectedTreatment] = useState(null);
+
+  return (
+    <>
+      <section id="treatments" className="py-24 bg-warm-bg relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-primary font-medium tracking-widest uppercase text-sm mb-4">Holistic Therapies</h2>
+            <h3 className="text-4xl md:text-5xl font-serif text-secondary mb-4">Our Signature Treatments</h3>
+            <p className="text-gray-600">Discover time-tested Ayurvedic therapies meticulously performed to rejuvenate your soul and heal your body.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {treatments.map((item, idx) => (
+              <motion.div
+                key={idx}
+                whileHover={{ y: -10 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all group"
+              >
+                <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-500">
+                  <item.icon className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
+                </div>
+                <h4 className="text-xl font-serif font-bold text-secondary mb-3 group-hover:text-primary transition-colors">
+                  {item.name}
+                </h4>
+                <p className="text-gray-500 text-sm leading-relaxed">
+                  {item.desc}
+                </p>
+                <div className="mt-6 pt-6 border-t border-gray-50 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span 
+                    onClick={() => setSelectedTreatment(item)}
+                    className="text-xs font-semibold text-primary uppercase tracking-tighter cursor-pointer hover:underline"
+                  >
+                    Learn More
+                  </span>
+                  <div className="w-2 h-2 bg-primary rounded-full" />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modal Card */}
+      <AnimatePresence>
+        {selectedTreatment && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedTreatment(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedTreatment(null)}
+                className="absolute top-4 right-4 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors"
+              >
+                <X className="w-5 h-5 text-secondary" />
+              </button>
+
+              <div className="grid md:grid-cols-2">
+                {/* Image Section */}
+                <div className="relative h-64 md:h-full">
+                  <img 
+                    src={selectedTreatment.image} 
+                    alt={selectedTreatment.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent md:bg-gradient-to-r" />
+                  
+                  {/* Floating Badge */}
+                  <motion.div
+                    animate={{ y: [0, -5, 0] }}
+                    transition={{ duration: 3, repeat: Infinity }}
+                    className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-lg"
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                      <span className="text-xs font-semibold text-primary uppercase tracking-wider">Certified Authentic</span>
+                    </div>
+                  </motion.div>
+                </div>
+
+                {/* Content Section */}
+                <div className="p-6 md:p-8 overflow-y-auto max-h-[70vh] md:max-h-none">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                      <selectedTreatment.icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-serif font-bold text-secondary">
+                      {selectedTreatment.name}
+                    </h3>
+                  </div>
+
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">What is this treatment?</h4>
+                    <p className="text-gray-600 leading-relaxed text-sm">
+                      {selectedTreatment.fullDesc}
+                    </p>
+                  </div>
+
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Key Benefits</h4>
+                    <div className="grid grid-cols-1 gap-2">
+                      {selectedTreatment.benefits.map((benefit, idx) => (
+                        <motion.div
+                          key={idx}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: idx * 0.05 }}
+                          className="flex items-center gap-2 text-gray-600 text-sm"
+                        >
+                          <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                          <span>{benefit}</span>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-gray-100">
+                    <div className="flex gap-3">
+                      <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="flex-1 bg-primary text-white px-4 py-2.5 rounded-xl font-semibold text-sm hover:bg-primary/90 transition-colors"
+                      >
+                        Book Appointment
+                      </motion.button>
+                      <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="flex-1 border border-primary/30 text-primary px-4 py-2.5 rounded-xl font-semibold text-sm hover:bg-primary/5 transition-colors"
+                      >
+                        Ask an Expert
+                      </motion.button>
+                    </div>
+                  </div>
+
+                  {/* Arabic Touch Element */}
+                  <div className="mt-4 text-center">
+                    <p className="text-xs text-gray-400 font-arabic">الشفاء الطبيعي يبدأ من هنا</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
