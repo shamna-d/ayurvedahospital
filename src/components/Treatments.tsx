@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Droplet, Flower2, Waves, Wind, Timer, UserCheck, Accessibility, Sparkle, Heart, X, CheckCircle } from 'lucide-react';
+import { Droplet, Flower2, Waves, Wind, Timer, UserCheck, Accessibility, Sparkle, Heart, X, CheckCircle, Star, Shield, Clock, ThumbsUp } from 'lucide-react';
 
 const treatments = [
   { 
@@ -11,6 +11,9 @@ const treatments = [
     desc: "Bolas treatment for muscle pain & joint issues.",
     fullDesc: "Kizhi is a traditional Ayurvedic therapy involving heated herbal poultices applied to affected areas. The boluses are filled with medicinal herbs, rice, or sand, then warmed in medicated oil and gently massaged into the body. This deep tissue treatment penetrates muscles, relieves chronic pain, reduces inflammation, and improves blood circulation.",
     benefits: ["Relieves chronic muscle pain", "Reduces joint inflammation", "Improves blood circulation", "Detoxifies deep tissues", "Enhances mobility"],
+    whyForYou: "If you're suffering from chronic back pain, arthritis, or sports injuries that haven't responded to常规 treatments, Kizhi provides deep, targeted relief without side effects.",
+    idealFor: ["Chronic back pain", "Arthritis", "Sports injuries", "Muscle stiffness", "Post-workout recovery"],
+    duration: "45-60 mins",
     image: "https://plus.unsplash.com/premium_photo-1726769198572-542339268a7f?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -19,6 +22,9 @@ const treatments = [
     desc: "Cooling stream of medicated buttermilk on the forehead.",
     fullDesc: "Thakradhara is a unique therapy where medicated buttermilk is poured in a continuous stream over the forehead. The buttermilk is prepared with specific herbs that have cooling and soothing properties. This treatment is excellent for stress relief, insomnia, and skin conditions while calming the nervous system.",
     benefits: ["Reduces stress and anxiety", "Improves sleep quality", "Treats skin conditions", "Cools pitta dosha", "Enhances mental clarity"],
+    whyForYou: "Perfect if you're dealing with stress-related insomnia, scalp psoriasis, or frequent headaches - this cooling therapy brings instant relief and mental calm.",
+    idealFor: ["Stress and anxiety", "Insomnia", "Scalp psoriasis", "Migraines", "Burnout recovery"],
+    duration: "50-70 mins",
     image: "https://images.unsplash.com/photo-1664549761426-6a1cb1032854?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -27,6 +33,9 @@ const treatments = [
     desc: "Rice-based therapy for strength and skin glow.",
     fullDesc: "Njavara Kizhi uses special red rice (Njavara) cooked in medicated milk and herbal decoctions, tied into boluses, and applied to the body. This rejuvenating therapy strengthens muscles, nourishes skin, improves complexion, and is particularly beneficial for sports injuries, muscle wasting, and neurological disorders.",
     benefits: ["Strengthens muscles and nerves", "Improves skin texture and glow", "Treats sports injuries", "Rejuvenates aging tissues", "Boosts stamina"],
+    whyForYou: "Ideal for athletes recovering from injuries, new mothers needing rejuvenation, or anyone experiencing muscle weakness and dull skin.",
+    idealFor: ["Sports recovery", "Post-natal care", "Muscle weakness", "Dull skin", "Aging concerns"],
+    duration: "55-70 mins",
     image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -35,6 +44,9 @@ const treatments = [
     desc: "Rhythmic pouring of medicated oil for mental peace.",
     fullDesc: "Sirodhara involves a gentle, continuous stream of warm medicated oil poured onto the forehead. This deeply relaxing treatment induces a meditative state, balances the mind, and alleviates mental and emotional disorders. It's highly effective for insomnia, anxiety, migraines, and hypertension.",
     benefits: ["Deep mental relaxation", "Treats insomnia and migraines", "Reduces anxiety and stress", "Balances nervous system", "Improves memory and focus"],
+    whyForYou: "Best for high-stress professionals, students during exam season, or anyone whose mind never seems to 'switch off' at night.",
+    idealFor: ["Anxiety disorders", "Chronic migraines", "High blood pressure", "Mental fatigue", "Memory issues"],
+    duration: "40-60 mins",
     image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -43,6 +55,9 @@ const treatments = [
     desc: "Luxurious oil bath for revitalization & neuro-disorders.",
     fullDesc: "Pizhichil combines heat therapy and oleation where warm medicated oil is poured rhythmically over the body followed by gentle massage. This royal treatment is highly effective for neurological disorders, arthritis, sports injuries, and overall rejuvenation. It promotes deep relaxation and cellular regeneration.",
     benefits: ["Treats neurological disorders", "Relieves arthritis and joint pain", "Promotes deep relaxation", "Improves blood circulation", "Rejuvenates entire body"],
+    whyForYou: "Recommended for those with neurological conditions like sciatica, Parkinson's, or anyone seeking a royal rejuvenation experience.",
+    idealFor: ["Sciatica", "Rheumatoid arthritis", "Neurological disorders", "Luxury wellness", "Deep rejuvenation"],
+    duration: "60-75 mins",
     image: "https://plus.unsplash.com/premium_photo-1673264303561-de2ab31df03c?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -51,6 +66,9 @@ const treatments = [
     desc: "Traditional full-body massage with medicated oils.",
     fullDesc: "Abhyangam is a synchronized full-body massage performed by two therapists using warm medicated oils. This treatment improves circulation, removes toxins, reduces stress, and promotes longevity. The rhythmic strokes penetrate deep tissues, releasing tension and balancing all three doshas.",
     benefits: ["Improves blood circulation", "Removes toxins from body", "Reduces muscle tension", "Improves skin texture", "Promotes sound sleep"],
+    whyForYou: "Your go-to treatment for overall wellness - whether you're tired after travel, sitting at a desk all day, or just need a reset button.",
+    idealFor: ["Overall wellness", "Travel fatigue", "Desk job recovery", "Toxin removal", "Sleep improvement"],
+    duration: "45-60 mins",
     image: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -59,6 +77,9 @@ const treatments = [
     desc: "Specialized Ayurvedic care for new mothers and elders.",
     fullDesc: "Our specialized parental care program offers customized Ayurvedic treatments for new mothers (post-natal care) and elderly individuals. It includes gentle massages, dietary guidance, herbal supplements, and lifestyle advice to restore strength, boost immunity, and maintain vitality at different life stages.",
     benefits: ["Post-natal recovery support", "Boosts immunity in elderly", "Improves bone health", "Enhances mental well-being", "Personalized care plans"],
+    whyForYou: "Designed for new mothers needing post-partum recovery, or elderly parents who need gentle, loving care for age-related issues.",
+    idealFor: ["Post-natal recovery", "Elderly parents", "Low immunity", "Bone health", "Gentle care"],
+    duration: "50-70 mins",
     image: "https://images.unsplash.com/photo-1535571393765-ea44927160be?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -67,6 +88,9 @@ const treatments = [
     desc: "Fruit & herb based therapy for natural radiance.",
     fullDesc: "Herbal Face Care uses natural ingredients like fruits, herbs, and Ayurvedic formulations to cleanse, exfoliate, and nourish the skin. This chemical-free treatment addresses acne, pigmentation, aging signs, and dullness, leaving your skin naturally radiant and healthy without any side effects.",
     benefits: ["Natural chemical-free treatment", "Reduces acne and pigmentation", "Anti-aging benefits", "Improves skin elasticity", "Enhances natural glow"],
+    whyForYou: "Choose this if you're tired of chemical facials that irritate your skin or if you want a natural, lasting glow without side effects.",
+    idealFor: ["Acne-prone skin", "Pigmentation", "Aging skin", "Chemical-sensitive skin", "Natural glow seekers"],
+    duration: "35-50 mins",
     image: "https://plus.unsplash.com/premium_photo-1661504777652-922f8f43d4de?auto=format&fit=crop&q=80&w=1000"
   },
   { 
@@ -75,9 +99,52 @@ const treatments = [
     desc: "Holding medicated oil on head for chronic ailments.",
     fullDesc: "Shiro Vasti involves retaining warm medicated oil on the head using a specially designed leather cap. This intensive treatment targets chronic headaches, sinusitis, facial paralysis, insomnia, and stress-related disorders. The oil is maintained at therapeutic temperature for up to 60 minutes for deep penetration.",
     benefits: ["Treats chronic headaches", "Relieves sinusitis", "Helps with facial paralysis", "Deeply nourishes scalp", "Balances prana vata"],
+    whyForYou: "Specifically for those suffering from chronic sinus issues, migraine that medication can't fix, or scalp dryness with hair fall.",
+    idealFor: ["Chronic sinusitis", "Migraine", "Scalp dryness", "Hair fall", "Facial paralysis recovery"],
+    duration: "50-60 mins",
     image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1000"
   }
 ];
+
+// Quick Match Component - helps users find their treatment
+function TreatmentMatcher({ onSelect }) {
+  const concerns = [
+    "Chronic Pain", "Stress & Anxiety", "Skin Issues", 
+    "Post-natal Care", "Neurological", "Sports Recovery", "Anti-aging"
+  ];
+  
+  return (
+    <div className="mb-12 bg-gradient-to-r from-primary/5 to-warm-bg/30 rounded-2xl p-6 border border-primary/10">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+            <ThumbsUp className="w-5 h-5 text-primary" />
+          </div>
+          <div>
+            <h4 className="font-serif font-bold text-secondary">Not sure where to start?</h4>
+            <p className="text-sm text-gray-500">Tell us your concern & get matched instantly</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {concerns.map((concern, idx) => (
+            <button
+              key={idx}
+              onClick={() => {
+                const matched = treatments.find(t => 
+                  t.idealFor.some(i => i.toLowerCase().includes(concern.toLowerCase()))
+                );
+                if (matched) onSelect(matched);
+              }}
+              className="px-4 py-1.5 bg-white rounded-full text-xs font-medium text-secondary hover:bg-primary hover:text-white transition-all shadow-sm"
+            >
+              {concern}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Treatments() {
   const [selectedTreatment, setSelectedTreatment] = useState(null);
@@ -86,11 +153,14 @@ export default function Treatments() {
     <>
       <section id="treatments" className="py-24 bg-warm-bg relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-primary font-medium tracking-widest uppercase text-sm mb-4">Holistic Therapies</h2>
             <h3 className="text-4xl md:text-5xl font-serif text-secondary mb-4">Our Signature Treatments</h3>
             <p className="text-gray-600">Discover time-tested Ayurvedic therapies meticulously performed to rejuvenate your soul and heal your body.</p>
           </div>
+
+          {/* NEW: Treatment Matcher Section */}
+          <TreatmentMatcher onSelect={setSelectedTreatment} />
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {treatments.map((item, idx) => (
@@ -106,13 +176,34 @@ export default function Treatments() {
                 <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-500">
                   <item.icon className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
                 </div>
-                <h4 className="text-xl font-serif font-bold text-secondary mb-3 group-hover:text-primary transition-colors">
+                <h4 className="text-xl font-serif font-bold text-secondary mb-2 group-hover:text-primary transition-colors">
                   {item.name}
                 </h4>
-                <p className="text-gray-500 text-sm leading-relaxed">
+                <p className="text-gray-500 text-sm leading-relaxed mb-3">
                   {item.desc}
                 </p>
-                <div className="mt-6 pt-6 border-t border-gray-50 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                
+                {/* NEW: "Perfect For" tags */}
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {item.idealFor.slice(0, 3).map((tag, tagIdx) => (
+                    <span key={tagIdx} className="text-[10px] bg-primary/5 text-primary px-2 py-0.5 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                  {item.idealFor.length > 3 && (
+                    <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
+                      +{item.idealFor.length - 3}
+                    </span>
+                  )}
+                </div>
+
+                {/* Duration Badge */}
+                <div className="flex items-center gap-1.5 mb-4">
+                  <Clock className="w-3 h-3 text-gray-400" />
+                  <span className="text-xs text-gray-400">{item.duration}</span>
+                </div>
+
+                <div className="mt-4 pt-4 border-t border-gray-50 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <span 
                     onClick={() => setSelectedTreatment(item)}
                     className="text-xs font-semibold text-primary uppercase tracking-tighter cursor-pointer hover:underline"
@@ -127,7 +218,7 @@ export default function Treatments() {
         </div>
       </section>
 
-      {/* Modal Card */}
+      {/* Modal Card - Enhanced with "Why This For You" section */}
       <AnimatePresence>
         {selectedTreatment && (
           <motion.div
@@ -143,9 +234,8 @@ export default function Treatments() {
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden"
+              className="relative max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[90vh]"
             >
-              {/* Close Button */}
               <button
                 onClick={() => setSelectedTreatment(null)}
                 className="absolute top-4 right-4 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors"
@@ -153,7 +243,7 @@ export default function Treatments() {
                 <X className="w-5 h-5 text-secondary" />
               </button>
 
-              <div className="grid md:grid-cols-2">
+              <div className="grid md:grid-cols-2 h-full">
                 {/* Image Section */}
                 <div className="relative h-64 md:h-full">
                   <img 
@@ -161,9 +251,8 @@ export default function Treatments() {
                     alt={selectedTreatment.name}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent md:bg-gradient-to-r" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r" />
                   
-                  {/* Floating Badge */}
                   <motion.div
                     animate={{ y: [0, -5, 0] }}
                     transition={{ duration: 3, repeat: Infinity }}
@@ -174,10 +263,16 @@ export default function Treatments() {
                       <span className="text-xs font-semibold text-primary uppercase tracking-wider">Certified Authentic</span>
                     </div>
                   </motion.div>
+
+                  {/* Duration on image */}
+                  <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    <Clock className="w-3 h-3 text-white inline mr-1" />
+                    <span className="text-xs text-white">{selectedTreatment.duration}</span>
+                  </div>
                 </div>
 
                 {/* Content Section */}
-                <div className="p-6 md:p-8 overflow-y-auto max-h-[70vh] md:max-h-none">
+                <div className="p-6 md:p-8 overflow-y-auto">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
                       <selectedTreatment.icon className="w-6 h-6 text-primary" />
@@ -187,14 +282,27 @@ export default function Treatments() {
                     </h3>
                   </div>
 
-                  <div className="mb-6">
+                  {/* NEW: "Why This Treatment For You" - Hero Section */}
+                  <div className="mb-6 p-4 bg-gradient-to-r from-primary/10 to-warm-bg/30 rounded-xl border-l-4 border-primary">
+                    <div className="flex items-start gap-2">
+                      <Star className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="text-sm font-bold text-primary uppercase tracking-wider mb-1">✨ Why This Treatment For You?</h4>
+                        <p className="text-secondary font-medium text-sm leading-relaxed">
+                          {selectedTreatment.whyForYou}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mb-5">
                     <h4 className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">What is this treatment?</h4>
                     <p className="text-gray-600 leading-relaxed text-sm">
                       {selectedTreatment.fullDesc}
                     </p>
                   </div>
 
-                  <div className="mb-6">
+                  <div className="mb-5">
                     <h4 className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Key Benefits</h4>
                     <div className="grid grid-cols-1 gap-2">
                       {selectedTreatment.benefits.map((benefit, idx) => (
@@ -208,6 +316,18 @@ export default function Treatments() {
                           <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
                           <span>{benefit}</span>
                         </motion.div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* NEW: Ideal For Section */}
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">🎯 Perfect For</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedTreatment.idealFor.map((item, idx) => (
+                        <span key={idx} className="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full">
+                          {item}
+                        </span>
                       ))}
                     </div>
                   </div>
@@ -231,9 +351,8 @@ export default function Treatments() {
                     </div>
                   </div>
 
-                  {/* Arabic Touch Element */}
                   <div className="mt-4 text-center">
-                    <p className="text-xs text-gray-400 font-arabic">الشفاء الطبيعي يبدأ من هنا</p>
+                    <p className="text-xs text-gray-400" dir="rtl">الشفاء الطبيعي يبدأ من هنا</p>
                   </div>
                 </div>
               </div>

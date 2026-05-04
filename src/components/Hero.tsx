@@ -33,7 +33,7 @@ export default function Hero() {
             </p>
             <div className="flex flex-wrap gap-4">
               <motion.a
-                href="tel:+971501234567"
+                href="tel:+971553880900"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="btn-primary group inline-flex items-center"
@@ -75,7 +75,7 @@ export default function Hero() {
           >
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-[12px] border-white/50 backdrop-blur-sm">
               <img 
-                src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000" 
+                src="https://images.pexels.com/photos/6187848/pexels-photo-6187848.jpeg?auto=format&fit=crop&q=80&w=1000" 
                 alt="Ayurvedic Treatment" 
                 className="w-full aspect-[4/5] object-cover"
                 referrerPolicy="no-referrer"

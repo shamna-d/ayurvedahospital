@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Leaf, Phone, Calendar, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
@@ -46,14 +46,14 @@ export default function Navbar() {
             <a href="#treatments" className="hover:text-primary transition-colors">Treatments</a>
             <a href="#benefits" className="hover:text-primary transition-colors">Benefits</a>
             <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
-            <motion.button 
+            <motion.a
+              href="tel:+971553880900"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="btn-primary flex items-center gap-2 text-sm px-6 py-2"
+              className="btn-primary group inline-flex items-center"
             >
-              <Calendar className="w-4 h-4" />
-              Book Now
-            </motion.button>
+              Call Now
+            </motion.a>
           </div>
 
           {/* Mobile Menu Toggle */}
