@@ -7,6 +7,7 @@ import AppointmentCTA from '../components/AppointmentCTA';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import HospitalGallery from '../components/HospitalGallery';
+import InsuranceMarquee from '../components/InsuranceMarquee';
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <About />
       <Treatments />
+      <InsuranceMarquee />
       <HospitalGallery />
       <Benefits />
       <AppointmentCTA />

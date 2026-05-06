@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Calendar } from 'lucide-react';
+import { Calendar, Phone } from 'lucide-react';
 
 export default function AppointmentCTA() {
   return (
@@ -22,16 +22,23 @@ export default function AppointmentCTA() {
                 <p className="text-gray-500 text-lg mb-10 max-w-2xl mx-auto">
                     Experience authentic Ayurvedic care tailored to your unique body type. Our experts are ready to guide you back to balance.
                 </p>
-                <motion.button 
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    animate={{ boxShadow: ["0px 0px 0px rgba(45, 90, 39, 0)", "0px 0px 20px rgba(45, 90, 39, 0.3)", "0px 0px 0px rgba(45, 90, 39, 0)"] }}
-                    transition={{ repeat: Infinity, duration: 2 }}
-                    className="btn-primary inline-flex items-center gap-3 px-10 py-5 text-lg"
+                <motion.a
+                href="tel:+971553880900"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                animate={{
+                    boxShadow: [
+                    "0px 0px 0px rgba(45, 90, 39, 0)",
+                    "0px 0px 20px rgba(45, 90, 39, 0.3)",
+                    "0px 0px 0px rgba(45, 90, 39, 0)"
+                    ]
+                }}
+                transition={{ repeat: Infinity, duration: 2 }}
+                className="btn-primary inline-flex items-center gap-3 px-10 py-5 text-lg"
                 >
-                    <Calendar className="w-5 h-5" />
-                    Book My Appointment
-                </motion.button>
+                <Phone className="w-5 h-5" />
+                    Call To Book Appointment
+                </motion.a>
                 
                 <div className="mt-12 flex flex-wrap justify-center gap-8 text-gray-400 text-sm font-medium">
                     <p className="flex items-center gap-2 italic">✓ Consult with experts</p>

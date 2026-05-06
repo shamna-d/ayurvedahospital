@@ -14,7 +14,7 @@ const treatments = [
     whyForYou: "If you're suffering from chronic back pain, arthritis, or sports injuries that haven't responded to常规 treatments, Kizhi provides deep, targeted relief without side effects.",
     idealFor: ["Chronic back pain", "Arthritis", "Sports injuries", "Muscle stiffness", "Post-workout recovery"],
     duration: "45-60 mins",
-    image: "https://plus.unsplash.com/premium_photo-1726769198572-542339268a7f?auto=format&fit=crop&q=80&w=1000"
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1000"
   },
   { 
     name: "Thakradhara", 
@@ -25,7 +25,7 @@ const treatments = [
     whyForYou: "Perfect if you're dealing with stress-related insomnia, scalp psoriasis, or frequent headaches - this cooling therapy brings instant relief and mental calm.",
     idealFor: ["Stress and anxiety", "Insomnia", "Scalp psoriasis", "Migraines", "Burnout recovery"],
     duration: "50-70 mins",
-    image: "https://images.unsplash.com/photo-1664549761426-6a1cb1032854?auto=format&fit=crop&q=80&w=1000"
+    image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000"
   },
   { 
     name: "Njavara Kizhi", 
@@ -58,7 +58,7 @@ const treatments = [
     whyForYou: "Recommended for those with neurological conditions like sciatica, Parkinson's, or anyone seeking a royal rejuvenation experience.",
     idealFor: ["Sciatica", "Rheumatoid arthritis", "Neurological disorders", "Luxury wellness", "Deep rejuvenation"],
     duration: "60-75 mins",
-    image: "https://plus.unsplash.com/premium_photo-1673264303561-de2ab31df03c?auto=format&fit=crop&q=80&w=1000"
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1000"
   },
   { 
     name: "Abhayangam", 
@@ -91,7 +91,7 @@ const treatments = [
     whyForYou: "Choose this if you're tired of chemical facials that irritate your skin or if you want a natural, lasting glow without side effects.",
     idealFor: ["Acne-prone skin", "Pigmentation", "Aging skin", "Chemical-sensitive skin", "Natural glow seekers"],
     duration: "35-50 mins",
-    image: "https://plus.unsplash.com/premium_photo-1661504777652-922f8f43d4de?auto=format&fit=crop&q=80&w=1000"
+    image: "https://images.unsplash.com/photo-1570172619644-d2b8e7d68d6b?auto=format&fit=crop&q=80&w=1000"
   },
   { 
     name: "Shiro Vasti", 
@@ -102,7 +102,7 @@ const treatments = [
     whyForYou: "Specifically for those suffering from chronic sinus issues, migraine that medication can't fix, or scalp dryness with hair fall.",
     idealFor: ["Chronic sinusitis", "Migraine", "Scalp dryness", "Hair fall", "Facial paralysis recovery"],
     duration: "50-60 mins",
-    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1000"
+    image: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=1000"
   }
 ];
 
@@ -159,7 +159,7 @@ export default function Treatments() {
             <p className="text-gray-600">Discover time-tested Ayurvedic therapies meticulously performed to rejuvenate your soul and heal your body.</p>
           </div>
 
-          {/* NEW: Treatment Matcher Section */}
+          {/* Treatment Matcher Section */}
           <TreatmentMatcher onSelect={setSelectedTreatment} />
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -183,7 +183,7 @@ export default function Treatments() {
                   {item.desc}
                 </p>
                 
-                {/* NEW: "Perfect For" tags */}
+                {/* "Perfect For" tags */}
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {item.idealFor.slice(0, 3).map((tag, tagIdx) => (
                     <span key={tagIdx} className="text-[10px] bg-primary/5 text-primary px-2 py-0.5 rounded-full">
@@ -203,13 +203,14 @@ export default function Treatments() {
                   <span className="text-xs text-gray-400">{item.duration}</span>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-gray-50 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span 
+                <div className="mt-4 pt-4 border-t border-gray-50 flex justify-between items-center">
+                  <button 
                     onClick={() => setSelectedTreatment(item)}
-                    className="text-xs font-semibold text-primary uppercase tracking-tighter cursor-pointer hover:underline"
+                    className="text-xs font-semibold text-primary uppercase tracking-tighter hover:underline transition-all cursor-pointer flex items-center gap-1"
                   >
                     Learn More
-                  </span>
+                    <span className="text-primary group-hover:translate-x-1 transition-transform">→</span>
+                  </button>
                   <div className="w-2 h-2 bg-primary rounded-full" />
                 </div>
               </motion.div>
@@ -218,7 +219,7 @@ export default function Treatments() {
         </div>
       </section>
 
-      {/* Modal Card - Enhanced with "Why This For You" section */}
+      {/* Modal Card - Details View */}
       <AnimatePresence>
         {selectedTreatment && (
           <motion.div
@@ -282,7 +283,7 @@ export default function Treatments() {
                     </h3>
                   </div>
 
-                  {/* NEW: "Why This Treatment For You" - Hero Section */}
+                  {/* "Why This Treatment For You" Section */}
                   <div className="mb-6 p-4 bg-gradient-to-r from-primary/10 to-warm-bg/30 rounded-xl border-l-4 border-primary">
                     <div className="flex items-start gap-2">
                       <Star className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
@@ -320,7 +321,7 @@ export default function Treatments() {
                     </div>
                   </div>
 
-                  {/* NEW: Ideal For Section */}
+                  {/* Ideal For Section */}
                   <div className="mb-6">
                     <h4 className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">🎯 Perfect For</h4>
                     <div className="flex flex-wrap gap-2">
@@ -352,7 +353,7 @@ export default function Treatments() {
                   </div>
 
                   <div className="mt-4 text-center">
-                    <p className="text-xs text-gray-400" dir="rtl">الشفاء الطبيعي يبدأ من هنا</p>
+                    <p className="text-xs text-gray-400">الشفاء الطبيعي يبدأ من هنا</p>
                   </div>
                 </div>
               </div>

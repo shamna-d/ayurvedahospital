@@ -1,4 +1,4 @@
-import { Leaf, Instagram, Facebook, Twitter, Youtube } from 'lucide-react';
+import { Leaf, Instagram, Facebook, Twitter, Youtube, Quote } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Footer() {
@@ -55,31 +55,61 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-serif text-lg mb-8">Newsletter</h4>
-            <p className="text-gray-400 text-sm mb-6">Receive wellness tips and updates directly in your inbox.</p>
-            <form className="relative">
-              <input 
-                type="email" 
-                placeholder="Your email address" 
-                className="w-full bg-white/5 border border-white/10 rounded-full px-6 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-              />
-              <button 
-                type="submit" 
-                className="absolute right-2 top-2 bottom-2 bg-primary px-4 rounded-full text-xs font-bold hover:bg-white hover:text-secondary transition-all"
-              >
-                Join
-              </button>
-            </form>
+          {/* Arabic Wisdom Quote Section */}
+          <div className="relative">
+            <div className="absolute top-0 right-0 opacity-10">
+              <Quote className="w-16 h-16 text-primary" />
+            </div>
+            <h4 className="font-serif text-lg mb-8">حكمة العصر</h4>
+            <div className="relative z-10">
+              <div className="mb-6 p-6 bg-white/5 rounded-2xl border-r-4 border-primary">
+                <Quote className="w-6 h-6 text-primary mb-3 opacity-60" />
+                <p className="text-xl font-arabic leading-relaxed mb-4 text-right" dir="rtl">
+                  "الشفاء الحقيقي لا يأتي من الدواء فقط، بل من السلام الداخلي والتوازن بين الجسد والروح"
+                </p>
+                <p className="text-xs text-gray-400 text-right italic" dir="rtl">
+                  — الحكمة الأيورفيدية
+                </p>
+              </div>
+              
+              <div className="mt-4 p-4 bg-primary/10 rounded-xl text-center">
+                <p className="text-xs text-white/70 mb-2" dir="rtl">
+                طب الأيورفيدا
+              </p>
+              <p className="text-xs font-arabic text-white/90 leading-relaxed" dir="rtl">
+                الصحة ليست مجرد غياب المرض، بل هي حالة من الرفاهية الكاملة
+              </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-xs text-center">
-          <p>© 2026 Elaaj Ayurvedic hospital. All rights reserved.</p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+        {/* Divider with Arabic touch */}
+        <div className="relative pt-8 border-t border-white/5">
+          <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-secondary px-4">
+            <div className="w-1 h-1 bg-primary rounded-full" />
+          </div>
+          
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-xs text-center">
+            <p>© 2026 Elaaj Ayurvedic hospital. All rights reserved.</p>
+            
+            {/* Arabic calligraphy separator */}
+            <div className="hidden md:block text-primary/30 text-sm" dir="rtl">
+              ﷽
+            </div>
+            
+            <div className="flex gap-8">
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+            </div>
+          </div>
+          
+          {/* Arabic footer text */}
+          <div className="mt-6 text-center">
+            <p className="text-[10px] text-gray-600" dir="rtl">
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
           </div>
         </div>
       </div>

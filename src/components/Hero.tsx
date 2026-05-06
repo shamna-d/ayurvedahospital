@@ -42,13 +42,14 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
               </motion.a>
 
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="btn-outline"
+                className="btn-outline inline-block"
+                href="#treatments"
               >
                 Explore Treatments
-              </motion.button>
+              </motion.a>
             </div>
 
             <div className="mt-12 flex gap-8 border-t border-gray-200 pt-8">
@@ -73,7 +74,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-[12px] border-white/50 backdrop-blur-sm">
+            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-[12px] border-white/50 backdrop-blur-sm mb-16">
               <img 
                 src="https://images.pexels.com/photos/6187848/pexels-photo-6187848.jpeg?auto=format&fit=crop&q=80&w=1000" 
                 alt="Ayurvedic Treatment" 
