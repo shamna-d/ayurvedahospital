@@ -24,7 +24,7 @@ export default function About() {
                 className="pt-12"
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1523459178261-028135da2714?auto=format&fit=crop&q=80&w=600" 
+                  src="/treatment-1.jpeg"
                   alt="Ayurvedic Herbs" 
                   className="rounded-2xl shadow-lg aspect-square object-cover"
                   referrerPolicy="no-referrer"
@@ -36,7 +36,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=80&w=600" 
+                  src="/treatment-2.jpeg" 
                   alt="Spa Therapy" 
                   className="rounded-2xl shadow-lg aspect-square object-cover"
                   referrerPolicy="no-referrer"
@@ -44,7 +44,7 @@ export default function About() {
               </motion.div>
             </div>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary p-8 rounded-full border-8 border-white shadow-xl hidden md:block">
-              <span className="text-white text-xl font-serif text-center block">EST.<br/>1998</span>
+              <span className="text-white text-xl font-serif text-center block">EST.<br/>2018</span>
             </div>
           </div>
 
